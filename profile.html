@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Hospital - Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="bg-decor bg-decor-1"><i data-lucide="dog" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-2"><i data-lucide="cat" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-3"><i data-lucide="paw-print" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-4"><i data-lucide="bone" style="width:100%; height:100%;"></i></div>
+
+    <header class="header-container">
+        <div class="logo " onclick="navigateTo('home')">
+            <img src="/images/logo.png" alt="logo">
+            <span>PetCare</span>
+        </div>
+        <nav class="nav-center">
+            <a onclick="navigateTo('home')" class="nav-link">Home</a>
+            <a onclick="navigateTo('about')" class="nav-link">About</a>
+            <a onclick="handleServiceClick()" class="nav-link">Services</a>
+        </nav>
+        <div id="auth-area"></div>
+    </header>
+
+    <main id="app-content">
+        <div class="page-view active">
+            <div class="profile-layout">
+                <aside class="sidebar">
+                    <div class="sidebar-user">
+                        <div class="user-avatar" id="app-owner-avatar-container" style="cursor: pointer; position: relative; overflow: hidden;" title="คลิกเพื่อเปลี่ยนรูปโปรไฟล์">
+                            <img src="" id="app-owner-avatar-img" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                            <i data-lucide="user" id="app-owner-avatar-icon" style="color: var(--btn-dark); width: 40px; height: 40px;"></i>
+                            <input type="file" id="app-owner-avatar-input" accept="image/*" style="display: none;" onchange="handleOwnerAvatarUpload()">
+                        </div>
+                        <h3 style="color: var(--text-white);" id="sidebar-user-name">Loading...</h3>
+                        <p style="font-size: 0.95rem; margin-top: 5px; color: #f1f5f9; display: flex; align-items: center; justify-content: center; gap: 4px;" id="sidebar-user-phone">
+                            <i data-lucide="phone" style="width: 14px; height: 14px;"></i> ...
+                        </p>
+                    </div>
+                    <button class="sidebar-btn active" onclick="switchProfileTab('pets', this)"><i data-lucide="cat"></i> My Pets</button>
+                    <button class="sidebar-btn" onclick="switchProfileTab('appointments', this)"><i data-lucide="calendar"></i> Appointments</button>
+                    <button class="sidebar-btn" onclick="switchProfileTab('settings', this)"><i data-lucide="settings"></i> Settings</button>
+                    <div style="flex-grow: 1;"></div>
+                    <button class="sidebar-btn" style="color: #ffb3b3;" onclick="logout()"><i data-lucide="log-out"></i> Logout</button>
+                </aside>
+
+                <main class="profile-content">
+                    <div id="tab-pets" class="tab-content active">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2 style="color: var(--btn-dark);">My Pets</h2>
+                            <button class="btn-auth-nav" style="padding: 0.5rem 1rem;" onclick="openEditPet('', 'Dog', '', '', true)"><i data-lucide="plus" style="width: 18px; height: 18px; display: inline-block; vertical-align: middle;"></i> Add Pet</button>
+                        </div>
+                        <div id="pet-list-container">
+                            <p style="text-align: center; color: #666;">กำลังโหลดข้อมูลสัตว์เลี้ยง...</p>
+                        </div>
+                    </div>
+
+                    <div id="tab-appointments" class="tab-content">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2 style="color: var(--btn-dark);">Upcoming Appointments</h2>
+                            <button class="btn-auth-nav" style="padding: 0.5rem 1rem;" onclick="openApptModal()">Book New</button>
+                        </div>
+                        <div id="app-appointments-list">
+                            <p style="text-align:center; color:#666;">กำลังโหลดข้อมูลนัดหมาย...</p>
+                        </div>
+                    </div>
+
+                    <div id="tab-settings" class="tab-content">
+                        <h2 style="color: var(--btn-dark); margin-bottom: 2rem;">Account Settings</h2>
+                        <div class="input-group"><label>Full Name</label><input type="text" id="setting-name" class="input-styled" value=""></div>
+                        <div class="input-group"><label>Phone Number</label><input type="text" id="setting-phone" class="input-styled" value=""></div>
+                        <button class="btn-full" onclick="saveOwnerProfile()">Save Changes</button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </main>
+
+    <div id="pet-modal" class="modal-overlay">
+        <div class="modal-content">
+            <i data-lucide="x" class="modal-close" onclick="closePetModal()"></i>
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div style="width: 80px; height: 80px; background-color: var(--bg-light-blue); border-radius: 50%; display: inline-flex; justify-content: center; align-items: center; margin-bottom: 10px; cursor: pointer; position: relative; overflow: hidden;" id="app-pet-modal-image-container" title="คลิกเพื่ออัปโหลดรูปสัตว์เลี้ยง">
+                    <img src="" id="app-pet-modal-image-img" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    <i data-lucide="paw-print" id="app-pet-modal-image-icon" style="color: var(--btn-dark); width: 40px; height: 40px;"></i>
+                    <input type="file" id="app-pet-modal-image-input" accept="image/*" style="display: none;" onchange="handlePetImageUpload()">
+                </div>
+                <h2 style="color: var(--btn-dark);" id="modal-pet-title">Edit Pet Info</h2>
+                <p id="app-ai-status" style="font-size: 0.85rem; color: #666; margin-top: 5px; min-height: 1em;"></p>
+            </div>
+            
+            <div class="input-group">
+                <label>Pet Name (ชื่อ)</label>
+                <input type="text" id="edit-pet-name" class="input-styled" placeholder="เช่น Max, Luna">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="input-group">
+                    <label>Species (ชนิด)</label>
+                    <select id="edit-pet-species" class="input-styled">
+                        <option value="Dog">สุนัข (Dog)</option>
+                        <option value="Cat">แมว (Cat)</option>
+                        <option value="Bird">นก (Bird)</option>
+                        <option value="Other">อื่นๆ (Other)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Gender (เพศ)</label>
+                    <select id="edit-pet-gender" class="input-styled">
+                        <option value="Male">ผู้ (Male)</option>
+                        <option value="Female">เมีย (Female)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="input-group">
+                    <label>Age (อายุ/ปี)</label>
+                    <input type="number" id="edit-pet-age" class="input-styled" placeholder="เช่น 2">
+                </div>
+                <div class="input-group">
+                    <label>Weight (น้ำหนัก/กก.)</label>
+                    <input type="number" step="0.1" id="edit-pet-weight" class="input-styled" placeholder="เช่น 5.2">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Breed (สายพันธุ์)</label>
+                <input type="text" id="edit-pet-breed" class="input-styled" placeholder="ระบุสายพันธุ์หรืออัปโหลดรูปให้ AI ช่วยวิเคราะห์...">
+            </div>
+            <button class="btn-full" onclick="savePetModal()">Save Pet Details</button>
+        </div> 
+    </div>
+
+    <div id="appt-modal" class="modal-overlay">
+        <div class="modal-content">
+            <i data-lucide="x" class="modal-close" onclick="closeApptModal()"></i>
+            
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div style="width: 60px; height: 60px; background-color: #e0f2fe; border-radius: 50%; display: inline-flex; justify-content: center; align-items: center; margin-bottom: 10px;">
+                    <i data-lucide="calendar-plus" style="color: var(--btn-dark); width: 30px; height: 30px;"></i>
+                </div>
+                <h2 style="color: var(--btn-dark);">Book Appointment</h2>
+            </div>
+            
+            <div class="input-group">
+                <label>Select Pet (เลือกสัตว์เลี้ยง)</label>
+                <select id="appt-pet" class="input-styled">
+                    <option value="">กำลังโหลดข้อมูล...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Service Type (บริการ)</label>
+                <select id="appt-service" class="input-styled">
+                    <option value="3">Health Check-up (ตรวจสุขภาพ)</option>
+                    <option value="1">Vaccination (ฉีดวัคซีน)</option>
+                    <option value="2">Cat Spay/Neuter (ทำหมันแมว)</option>
+                    <option value="4">Dog Spay/Neuter (ทำหมันสุนัข)</option>
+                </select>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="input-group">
+                    <label>Date (วันที่)</label>
+                    <input type="date" id="appt-date" class="input-styled" onchange="loadAvailableTimes()">
+                </div>
+                <div class="input-group">
+                    <label>Time (เวลา)</label>
+                    <select id="appt-time" class="input-styled">
+                        <option value="">กรุณาเลือกวันที่ก่อน</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-full" onclick="confirmAppt()">Confirm Booking</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>

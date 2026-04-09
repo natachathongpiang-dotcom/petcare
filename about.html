@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Hospital - About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    </head>
+<body>
+
+    <div class="bg-decor bg-decor-1"><i data-lucide="dog" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-2"><i data-lucide="cat" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-3"><i data-lucide="paw-print" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-4"><i data-lucide="bone" style="width:100%; height:100%;"></i></div>
+
+       <header class="header-container">
+        <div class="logo " onclick="navigateTo('home')">
+           <img src="/images/logo.png" alt="logo">
+           <span>PetCare</span>
+        </div>
+        <nav class="nav-center">
+            <a onclick="navigateTo('home')" class="nav-link">Home</a>
+            <a onclick="navigateTo('about')" class="nav-link">About</a>
+            <a onclick="handleServiceClick()" class="nav-link">Services</a>
+        </nav>
+        <div id="auth-area"></div>
+    </header>
+
+    <main id="app-content">
+        <div class="page-view active">
+            <div class="content-card" style="max-width: 800px; background-color: var(--white);">
+                 <img src="/images/logo.png" alt="logo" style="width: 200px; height: auto; margin-bottom: 1rem;">
+                <h1 class="hero-title">About Us</h1>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin: 2rem 0; color: #4a5568;">
+                    PetCare Clinic เปิดให้บริการดูแลสัตว์เลี้ยงที่คุณรักด้วยทีมสัตวแพทย์ผู้เชี่ยวชาญ 
+                    เราเน้นความใส่ใจและความปลอดภัยเป็นอันดับหนึ่ง พร้อมเครื่องมือที่ทันสมัย สะอาด และได้มาตรฐาน
+                    เพื่อคุณภาพชีวิตที่ดีที่สุดของเพื่อนซี้สี่ขาของคุณ
+                </p>
+                <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 3rem;">
+                    <div class="service-card" style="background-color: var(--bg-card); flex: 1;">
+                        <i data-lucide="help-circle" style="width: 40px; height: 40px; color: var(--btn-dark);"></i>
+                        <span>FAQ</span>
+                    </div>
+                    <div class="service-card" style="background-color: var(--bg-card); flex: 1;">
+                        <i data-lucide="phone" style="width: 40px; height: 40px; color: var(--btn-dark);"></i>
+                        <span>Contact Us</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Hospital - Appointment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="bg-decor bg-decor-1"><i data-lucide="dog" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-2"><i data-lucide="cat" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-3"><i data-lucide="paw-print" style="width:100%; height:100%;"></i></div>
+    <div class="bg-decor bg-decor-4"><i data-lucide="bone" style="width:100%; height:100%;"></i></div>
+
+      <header class="header-container">
+        <div class="logo " onclick="navigateTo('home')">
+           <img src="/images/logo.png" alt="logo">
+           <span>PetCare</span>
+        </div>
+        <nav class="nav-center">
+            <a onclick="navigateTo('home')" class="nav-link">Home</a>
+            <a onclick="navigateTo('about')" class="nav-link">About</a>
+            <a onclick="handleServiceClick()" class="nav-link">Services</a>
+        </nav>
+        <div id="auth-area"></div>
+    </header>
+
+    <main id="app-content">
+        <div class="page-view active">
+            <div class="content-card" style="max-width: 600px; text-align: left;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <i data-lucide="calendar-plus" style="width: 50px; height: 50px; color: var(--btn-dark);"></i>
+                    <h2 style="font-size: 2rem; color: var(--btn-dark); margin-top: 0.5rem;">Make an Appointment</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label>Select Pet (เลือกสัตว์เลี้ยง)</label>
+                    <select id="appt-pet" class="input-styled">
+                        <option value="">กำลังโหลดข้อมูลสัตว์เลี้ยง...</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Service Type (บริการ)</label>
+                    <select id="appt-service" class="input-styled">
+                        <option value="3">Health Check-up (ตรวจสุขภาพ)</option>
+                        <option value="1">Vaccination (ฉีดวัคซีน)</option>
+                        <option value="2">Cat Spay/Neuter (ทำหมันแมว)</option>
+                        <option value="4">Dog Spay/Neuter (ทำหมันสุนัข)</option>
+                    </select>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="input-group">
+                        <label>Date (วันที่)</label>
+                        <input type="date" id="appt-date" class="input-styled" onchange="loadAvailableTimes()">
+                    </div>
+                    <div class="input-group">
+                        <label>Time (เวลา)</label>
+                        <select id="appt-time" class="input-styled">
+                            <option value="">กรุณาเลือกวันที่ก่อน</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Additional Notes</label>
+                    <textarea class="input-styled" rows="3" placeholder="อาการเบื้องต้น..."></textarea>
+                </div>
+                <button class="btn-full" onclick="confirmAppt()">Confirm Appointment</button>
+                <button class="btn-full" style="background-color: transparent; border: 2px solid var(--btn-dark); color: var(--btn-dark); margin-top: 0.5rem;" onclick="navigateTo('profile')">Cancel</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
