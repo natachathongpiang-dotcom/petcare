@@ -21,7 +21,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-    overflow-y: scroll; /* บังคับให้แสดง Scrollbar เสมอ ป้องกันจอขยับซ้าย-ขวา */
+    overflow-y: scroll;
 }
 
 body {
@@ -50,7 +50,7 @@ button, a { cursor: pointer; text-decoration: none; border: none; outline: none;
 }
 
 .logo {
-    flex: 1; /* <-- ล็อกพื้นที่ฝั่งซ้าย (1 ส่วน) */
+    flex: 1; 
     display: flex;
     align-items: center;
     gap: 8px;                   
@@ -62,15 +62,15 @@ button, a { cursor: pointer; text-decoration: none; border: none; outline: none;
 }
 
 .logo img {
-    height: 55px; /* ควบคุมขนาดรูปโลโก้ไม่ให้ล้น Header */
+    height: 55px; 
     width: auto;                 
     object-fit: contain;         
     display: block;
 }
 
 .nav-wrapper {
-    flex: 2; /* <-- ล็อกพื้นที่ฝั่งตรงกลาง (2 ส่วน) ให้กว้างที่สุด */
-    justify-content: center; /* <-- บังคับให้เมนูอยู่ตรงกลางเป๊ะๆ */
+    flex: 2; 
+    justify-content: center; 
     display: flex;
     align-items: center;
     gap: 2rem;
@@ -96,10 +96,10 @@ button, a { cursor: pointer; text-decoration: none; border: none; outline: none;
     color: var(--text-white);
 }
 
-/* ส่วนปุ่ม Login / Profile ฝั่งขวา */
+
 #auth-area {
-    flex: 1; /* <-- ล็อกพื้นที่ฝั่งขวา (1 ส่วน) */
-    justify-content: flex-end; /* <-- บังคับให้ปุ่มชิดขวาเสมอ */
+    flex: 1; 
+    justify-content: flex-end; 
     display: flex;
     align-items: center;
 }
@@ -121,7 +121,7 @@ button, a { cursor: pointer; text-decoration: none; border: none; outline: none;
     background-color: #1a3347; 
 }
 
-/* ซ่อนปุ่ม Hamburger เผื่อยังมีอยู่ใน HTML */
+
 .menu-toggle {
     display: none !important;
 }
@@ -130,7 +130,7 @@ button, a { cursor: pointer; text-decoration: none; border: none; outline: none;
 #app-content { 
     flex: 1; 
     padding: 2rem 5%; 
-    min-height: calc(100vh - 140px); /* ดัน Footer ให้จมถ้าเนื้อหาน้อย */
+    min-height: calc(100vh - 140px); 
 }
 .page-view {
   opacity: 0;
@@ -169,8 +169,16 @@ h1.hero-title { font-size: 3rem; color: var(--btn-dark); margin-bottom: 1rem; li
 }
 .input-group { margin-bottom: 1.2rem; text-align: left; }
 .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--btn-dark); }
+
+
 .input-styled {
     width: 100%;
+    min-width: 0;             
+    max-width: 100%;         
+    text-overflow: ellipsis;  
+    white-space: nowrap;      
+    overflow: hidden;        
+    
     padding: 0.8rem 1rem;
     border: 2px solid var(--border-color);
     border-radius: var(--border-radius-md);
@@ -187,10 +195,12 @@ h1.hero-title { font-size: 3rem; color: var(--btn-dark); margin-bottom: 1rem; li
     width: 100%;
 }
 
+
 .input-row .input-group {
-    flex: 1;
+    flex: 1 1 0%;                    
     margin-bottom: 0;
     min-width: 0; 
+    max-width: calc(50% - 0.5rem);    
 }
 
 /* === Home Page === */
@@ -352,5 +362,6 @@ h1.hero-title { font-size: 3rem; color: var(--btn-dark); margin-bottom: 1rem; li
     }
     .input-row .input-group {
         margin-bottom: 1.2rem;
+        max-width: 100%; /* <-- คืนค่าให้มือถือกลับมาเต็มจอ */
     }
 }
