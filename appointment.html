@@ -13,7 +13,6 @@
 
     <script src="config.js"></script>
     <script src="auth.js"></script>
-    <script src="script.js"></script>
 </head>
 <body>
 
@@ -59,7 +58,7 @@
                     </select>
                 </div>
                 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+               <div class="input-row">
                     <div class="input-group">
                         <label>Date (วันที่)</label>
                         <input type="date" id="appt-date" class="input-styled" onchange="loadAvailableTimes()">
@@ -71,6 +70,7 @@
                         </select>
                     </div>
                 </div>
+
                 <div class="input-group">
                     <label>Additional Notes</label>
                     <textarea class="input-styled" rows="3" placeholder="อาการเบื้องต้น..."></textarea>
