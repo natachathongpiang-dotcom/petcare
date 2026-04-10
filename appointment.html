@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetCare Clinic   - Appointment</title>
+    <title>PetCare Clinic - Appointment</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="style.css?v=2">
+    
+    <link rel="stylesheet" href="style.css?v=4">
+    
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
@@ -48,6 +50,7 @@
                         <option value="">กำลังโหลดข้อมูลสัตว์เลี้ยง...</option>
                     </select>
                 </div>
+                
                 <div class="input-group">
                     <label>Service Type (บริการ)</label>
                     <select id="appt-service" class="input-styled">
@@ -58,19 +61,17 @@
                     </select>
                 </div>
                 
-               <div class="input-row">
-                    <div class="input-group">
-                        <label>Date (วันที่)</label>
-                        <input type="date" id="appt-date" class="input-styled" onchange="loadAvailableTimes()">
-                    </div>
-                    <div class="input-group">
-                        <label>Time (เวลา)</label>
-                        <select id="appt-time" class="input-styled">
-                            <option value="">กรุณาเลือกวันที่ก่อน</option>
-                        </select>
-                    </div>
+                <div class="input-group">
+                    <label>Date (วันที่)</label>
+                    <input type="date" id="appt-date" class="input-styled" onchange="loadAvailableTimes()">
                 </div>
-
+                
+                <div class="input-group">
+                    <label>Time (เวลา)</label>
+                    <select id="appt-time" class="input-styled">
+                        <option value="">กรุณาเลือกวันที่ก่อน</option>
+                    </select>
+                </div>
                 <div class="input-group">
                     <label>Additional Notes</label>
                     <textarea class="input-styled" rows="3" placeholder="อาการเบื้องต้น..."></textarea>
